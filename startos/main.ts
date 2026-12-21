@@ -166,6 +166,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     ? `pbkdf2:sha256:600000$${salt}$${pbkdf2Sync(store.adminPassword, salt, 600000, 32, 'sha256').toString('hex')}`
     : ''
 
+  const osProxyIp = await sdk.getOsIp(effects)
   await configYaml.merge(effects, {
     ...(sonarr && { sonarr }),
     ...(radarr && { radarr }),
@@ -177,10 +178,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     general: {
       allowed_hosts: [...managedHosts, ...manual],
       trusted_proxy: [
-        ...new Set([
-          await sdk.getOsIp(effects),
-          ...(config?.general.trusted_proxy ?? []),
-        ]),
+        ...new Set([osProxyIp, ...(config?.general.trusted_proxy ?? [])]),
       ],
       ip: '*',
       port: uiPort,
@@ -192,13 +190,14 @@ export const main = sdk.setupMain(async ({ effects }) => {
 
   await storeJson.merge(effects, { managedHosts })
 
-  // Reapply missing required names or unsafe edits without watching unrelated settings.
+  // Bazarr applies Trusted Networks edits without a restart.
   await configYaml
-    .read(({ general: { allowed_hosts } }) => {
+    .read(({ general: { allowed_hosts, trusted_proxy } }) => {
       const exact = exactHosts(allowed_hosts)
       return (
         exact.length === allowed_hosts.length &&
-        hosts.every((host) => exact.includes(host))
+        hosts.every((host) => exact.includes(host)) &&
+        trusted_proxy.includes(osProxyIp)
       )
     })
     .const(effects)

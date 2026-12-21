@@ -33,6 +33,8 @@ StartOS keeps **Allowed Hosts** in sync with the Web UI addresses. Adding or rem
 
 If a reverse proxy uses a different hostname, add the exact name under **Settings → Application → General → Allowed Hosts**. Keep the existing entries. Use a name such as `subtitles.example.com` without a scheme, port or path. StartOS preserves extra names, restores required entries and removes wildcards and leading-dot suffixes.
 
+If a reverse proxy connects directly to Bazarr, add its address under **Settings → General → Security → Trusted Networks**. Removing the StartOS entry briefly restarts Bazarr to restore it. Edits to your own entries do not trigger a restart.
+
 - **Reset Admin Password** generates a new password and restarts Bazarr. The old password stops working.
 - **Media Storage** changes which file managers Bazarr can write subtitles to, and restarts Bazarr. Shared volumes are not chosen there: Bazarr sees every volume you give it access to in StartOS at `/mnt/volumes/<volume name>`, the same path Sonarr and Radarr use.
 - Adding or changing a grant, renaming a granted volume or revoking access restarts Bazarr. If a volume can't mount when Bazarr starts, Bazarr still runs and the **Shared Volumes** health check names the missing volume.
