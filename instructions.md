@@ -27,6 +27,8 @@
 
 ## Using Bazarr
 
+Bazarr contacts the subtitle providers you enable, so they see your server's internet address. If you publish Bazarr through a tunnel to keep your home address private, send its outbound traffic through that tunnel too. If you use the tunnel for another reason, there is nothing to change.
+
 StartOS keeps **Allowed Hosts** in sync with the Web UI addresses. Adding or removing a hostname or IP address briefly restarts Bazarr.
 
 If a reverse proxy uses a different hostname, add the exact name under **Settings → Application → General → Allowed Hosts**. Keep the existing entries. Use a name such as `subtitles.example.com` without a scheme, port or path. StartOS preserves extra names, restores required entries and removes wildcards and leading-dot suffixes.

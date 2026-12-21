@@ -148,7 +148,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     })
     .const()
 
-  // Adopt matching entries on first upgrade. Later, remove only names we added.
+  // With no record yet, adopt matching entries. After that, remove only names we added.
   const previous = (await storeJson.read((s) => s.managedHosts).once()) ?? hosts
   const config = await configYaml.read().once()
   const manual = exactHosts(config?.general.allowed_hosts ?? []).filter(
@@ -176,6 +176,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
     },
     general: {
       allowed_hosts: [...managedHosts, ...manual],
+      trusted_proxy: [
+        ...new Set([
+          await sdk.getOsIp(effects),
+          ...(config?.general.trusted_proxy ?? []),
+        ]),
+      ],
       ip: '*',
       port: uiPort,
       base_url: '',

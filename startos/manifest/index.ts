@@ -5,7 +5,7 @@ export const manifest = setupManifest({
   id: 'bazarr',
   title: 'Bazarr',
   license: 'GPL-3.0',
-  packageRepo: 'https://github.com/BeeJoe/bazarr-startos',
+  packageRepo: 'https://github.com/Start9-Community/bazarr-startos',
   upstreamRepo: 'https://github.com/morpheus65535/bazarr',
   marketingUrl: 'https://www.bazarr.media/',
   donationUrl:

@@ -2,11 +2,7 @@
 
 ## Determining the upstream version
 
-Upstream is the LinuxServer image `lscr.io/linuxserver/bazarr`, pinned in `startos/manifest/index.ts`:
-
-```typescript
-source: { dockerTag: 'lscr.io/linuxserver/bazarr:v1.6.3-ls377' },
-```
+Upstream is the LinuxServer image `lscr.io/linuxserver/bazarr`, pinned at `images.bazarr.source.dockerTag` in `startos/manifest/index.ts`.
 
 LinuxServer tags stable builds `v<bazarr version>-ls<build>`; `development-*` tags track Bazarr betas and are not stable. List stable releases in publication order:
 
