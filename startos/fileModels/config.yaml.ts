@@ -11,8 +11,9 @@ export const configYaml = FileHelper.yaml(
     general: z
       .looseObject({
         allowed_hosts: z.array(z.string()).catch([]),
+        trusted_proxy: z.array(z.string()).catch([]),
       })
-      .catch({ allowed_hosts: [] }),
+      .catch({ allowed_hosts: [], trusted_proxy: [] }),
     sonarr: section,
     radarr: section,
   }),

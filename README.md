@@ -11,9 +11,6 @@
 
 [Bazarr](https://github.com/morpheus65535/bazarr) is a companion to Sonarr and Radarr: it follows their libraries, downloads subtitles in the languages you choose from dozens of providers, and saves them next to each episode and movie. This package owns Bazarr's admin login, closes the open-by-default web UI, connects Bazarr to Sonarr and Radarr on the same server with the API keys they publish, and mounts FileBrowser Quantum or NextExplorer at the same paths Sonarr, Radarr and Jellyfin use.
 
-- **Upstream repo:** <https://github.com/morpheus65535/bazarr>
-- **Wrapper repo:** <https://github.com/BeeJoe/bazarr-startos>
-
 ---
 
 ## Table of Contents
@@ -95,6 +92,7 @@ Two models.
 | `auth.password`                                                   | Every start                  | Salted PBKDF2-SHA256 hash of `adminPassword`, or empty if unset |
 | `general.ip`, `general.port`, `general.base_url`                  | Every start                  | `*`, `6767`, empty                                              |
 | `general.allowed_hosts`                                           | Every start                  | Active Web UI addresses, loopback and extra exact names         |
+| `general.trusted_proxy`                                           | Every start                  | The StartOS proxy's address, plus any entries of your own       |
 | `general.use_sonarr`, `general.use_radarr`                        | Every start                  | Whether the app is connected, installed and has an API key      |
 | `sonarr.*`, `radarr.*`: `ip`, `port`, `base_url`, `ssl`, `apikey` | Every start, while connected | The app's bridge address and published API key                  |
 | `analytics.enabled`                                               | Install only                 | `false`                                                         |
