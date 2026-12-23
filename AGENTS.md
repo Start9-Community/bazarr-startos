@@ -6,5 +6,6 @@ Develop it inside a StartOS packaging workspace created by `start-cli s9pk init-
 which provides the packaging guide and agent context one level up. If you're reading this in a
 bare clone with no workspace, the full guide is at <https://docs.start9.com/packaging>.
 
-- Never change `sharedVolumePath`: Sonarr and Radarr mount each shared volume at the same path, and Bazarr opens files by the path they report.
+## This repo
+
 - When updating the image, compare the managed settings and password format in `startos/main.ts` with `bazarr/app/config.py`. A mismatch can lock users out after a restart.
